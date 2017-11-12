@@ -11,13 +11,13 @@ LIGHT_SWITCH_EX
 При получении данного пакета, устройство должно ответить пакетом RESPONSE_SETTINGS
 
 ## Пакет RESPONSE_SETTINGS  
-0x05 < host address> 0x05 0x01 0x01 < slave address> < dimmer address> < turn off time> < checksum>
-Пакет с высоким приоритетом(0x05), для устройства с адресом(host address), 5 байт данных(0x05), команды устройства(0x01), команда RESPONSE_SETTINGS(0x01), адрес отправителя(slave address), адрес диммера(dimmer address), время в мс за которое яркость должна смениться на 1 единицу при полном выключении(turn off time), контрольная сумма(checksum)  
+0x05 < host address> 0x06 0x01 0x01 < slave address> < dimmer address>  < turn on time> < turn off time> < checksum>
+Пакет с высоким приоритетом(0x05), для устройства с адресом(host address), 5 байт данных(0x05), команды устройства(0x01), команда RESPONSE_SETTINGS(0x01), адрес отправителя(slave address), адрес диммера(dimmer address), время в мс за которое яркость должна смениться на 1 единицу при включении(turn on time), время в мс за которое яркость должна смениться на 1 единицу при полном выключении(turn off time), контрольная сумма(checksum)  
 Устройства отправляет настройка
 
 ## Пакет SET_SETTINGS
-0x05 < slave address> 0x04 0x01 0x02 < dimmer address> < turn off time> < checksum>  
-Пакет с высоким приоритетом(0x05), для устройства с адресом(slave address), 3 байта данных(0x03),команды устройства(0x01), команда SET_DIMMER_ADDRESS(0x02), адрес подконтрольного димера(dimmer address), время в мс за которое яркость должна смениться на 1 единицу при полном выключении(turn off time) контрольная сумма(checksum)  
+0x05 < slave address> 0x05 0x01 0x02 < dimmer address> < turn on time> < turn off time> < checksum>  
+Пакет с высоким приоритетом(0x05), для устройства с адресом(slave address), 3 байта данных(0x03),команды устройства(0x01), команда SET_DIMMER_ADDRESS(0x02), адрес подконтрольного димера(dimmer address), время в мс за которое яркость должна смениться на 1 единицу при включении(turn on time), время в мс за которое яркость должна смениться на 1 единицу при полном выключении(turn off time) контрольная сумма(checksum)  
 При получении данного пакета, устройство должно изменить настройки на переданные. Данные изменения перманентны и должны быть сохранены устройством.  
 
 ## Пакет SET_DIMMER_STATE
