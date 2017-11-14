@@ -5,7 +5,7 @@ https://github.com/AllexSmartHouse/AllexSerialNetworkProtocol/wiki/Protocol-Spec
 LIGHT_SWITCH_EX
 
 ## Пакет SET_DIMMER_STATE
-0x05 < dimmer address> 0x07 0x01 0x03 < red channel> < green channel> < blue channel> < main channel> < time> < checksum>  
+0x05 < dimmer address> 0x07 0x01 0x01 < red channel> < green channel> < blue channel> < main channel> < time> < checksum>  
 Пакет с высоким приоритетом(0x05), для устройства с адресом(dimmer address), 7 байт данных(0x07),команды устройства(0x01), команда SET_DIMMER_STATE(0x03), яркость красного канала(red channel), яркость зеленого канала(green channel), яркость синего канала(blue channel), яркость основного канала(main channel), время в мс за которое яркость должна смениться на 1 единицу(time), контрольная сумма(checksum)  
 Этипа пакетом выключатель устанавливает состояние подконтрольного диммера.  
 При получении данного пакета, выключатель должно изменить свой статус в соответствии с полученными значениями, для синхронизации с выключателем приславшим эту команду.  
